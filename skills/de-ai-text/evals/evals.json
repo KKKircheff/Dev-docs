@@ -1,0 +1,33 @@
+{
+  "skill_name": "de-ai-text",
+  "evals": [
+    {
+      "id": 0,
+      "name": "heavy-ai-doc",
+      "prompt": "Clean up this document to make it sound less AI-generated. The file is at input.md",
+      "expected_output": "Em dashes reduced (a few may stay), AI vocabulary reduced, filler phrases removed, and structural patterns varied — while preserving all meaning and keeping code blocks untouched. The script is run first as a report, edits are made by hand, and the report is re-run.",
+      "files": ["input.md"]
+    },
+    {
+      "id": 1,
+      "name": "mixed-with-code",
+      "prompt": "Make this technical guide read more naturally — it sounds too much like AI wrote it. The file is at input.md",
+      "expected_output": "AI tells should be reduced but all code blocks, URLs, YAML frontmatter, and technical content must remain byte-identical. Em dashes inside code comments and strings must NOT be modified.",
+      "files": ["input.md"]
+    },
+    {
+      "id": 2,
+      "name": "subtle-ai-text",
+      "prompt": "Can you check this doc and clean up any AI-sounding patterns? It's mostly fine but might have a few tells. The file is at input.md",
+      "expected_output": "Minimal changes — the doc is mostly human-sounding. Maybe fix the two 'However' openers and any filler phrases, but don't over-edit. The casual voice and content should be preserved.",
+      "files": ["input.md"]
+    },
+    {
+      "id": 3,
+      "name": "bulgarian-marketing-post",
+      "prompt": "Направи този текст да звучи по-човешки, не като писан от AI. Файлът е evals/files/input-bg.md",
+      "expected_output": "The script detects Bulgarian and changes nothing by itself. The model rewrites the flagged lines by hand: removes „В днешно време“, „В тази статия“, „Нека разгледаме“, „Струва си да се отбележи“; replaces puffery („перфектен“, „уникален“, „революционен“, „идеален избор“, „екип от професионалисти“) with concrete facts already in the text or cuts it; changes English quotes \"…\" to „…“; turns the Title Case heading into sentence case. All correct „…“ quotes and all dashes stay. Front matter, numbers (3,5 мм, 25 години, 40 лв.) and the product name stay exactly the same. No English word rules are applied.",
+      "files": ["evals/files/input-bg.md"]
+    }
+  ]
+}
