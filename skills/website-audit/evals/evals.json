@@ -1,0 +1,23 @@
+{
+  "skill_name": "website-audit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit my website project at C:\\myProjects\\EcoVibeFloors",
+      "expected_output": "A plain-English report following report-template.md, with a 0-28 scorecard, evidence (file:line or URL) and confidence for every pillar, foundation taken from the repo's brand docs (luxury flooring importer for Bulgaria), drift judgement, top 5 fixes, and a scores.json. The EcoVibeFloors repo is unchanged (git status identical before and after).",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "How good is https://ecovibefloors.com? Score it.",
+      "expected_output": "A live-mode report following report-template.md, with site_basics.py evidence (robots.txt AI bot rules, hreflang, head tags, first-HTML text check confirmed a second way), Speed handled honestly if PageSpeed quota fails, both languages considered, top 5 fixes, and a scores.json.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "quick check of https://plausible.io, focus on the copywriting. what would you fix first?",
+      "expected_output": "Quick mode (no PageSpeed, no screenshots) with a deep copywriting section: real quoted headlines and CTAs, benefit vs feature, objections. All 14 pillars still scored briefly, with honest 'Partly checked' or '-' where quick mode skipped evidence. Report saved under ./website-audit/plausible.io/.",
+      "files": []
+    }
+  ]
+}
