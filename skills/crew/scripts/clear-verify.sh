@@ -17,7 +17,7 @@ for try in 1 2; do
   else
     out=$(MSYS_NO_PATHCONV=1 herdr agent prompt "$name" "/clear" 2>&1) || { echo "NOT CLEAN: /clear refused: $(echo "$out" | head -c 200)"; exit 1; }
     sleep 4
-    pattern=" 0% ctx"
+    pattern=" 0% ctx\|ctx (0%)"
   fi
   foot=$(herdr agent read "$name" --source detection 2>/dev/null | tail -n 4)
   if echo "$foot" | grep -q "$pattern"; then echo "CLEAN: $name"; echo "$foot" | tail -n 2; exit 0; fi
