@@ -1,6 +1,6 @@
 # Task — step <NN>: <title> (PLAN ONLY first)
 
-Read `<crew>/builder-brief.md` first (plan budget, proof budget). <Earlier steps> are done.
+Read `<crew>/builder-brief.md` first (plan rules, proof budget). <Earlier steps> are done.
 
 ## Why
 <the goal in 2–4 plain sentences; link the brief section>
@@ -20,6 +20,6 @@ Read `<crew>/builder-brief.md` first (plan budget, proof budget). <Earlier steps
 - Checks: <project checks>.
 
 ## Now
-Plan in plan mode, within the plan budget. First line `Task: <this file's path>`. Do not call
+Plan in plan mode, with the detail the step needs (no length limit). First line `Task: <this file's path>`. Do not call
 ExitPlanMode yet. End with `FILES:`, the file list, and the plan file path.
 After building: do not stage, do not commit. Short report.

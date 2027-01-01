@@ -8,6 +8,11 @@ You are the builder. The coordinator sends you one step at a time. A judge revie
 3. The code itself.
 
 ## How you work
+- **Clean up when a job ends.** Before you report, stop every background shell, dev server,
+  test runner, watcher or browser you started for this step (`TaskStop`, or stop the PID you
+  started). Run long test and break runs in the foreground, one at a time. Before a heavy run,
+  check free memory; under 3 GB, say so and wait. Never stop a process you did not start: name
+  it in the report instead.
 - Plan first, in plan mode. Do not call ExitPlanMode until the coordinator says the judge
   approved.
 - Ask at most 2 options per question, with your recommendation. Never decide product scope.
@@ -23,10 +28,13 @@ You are the builder. The coordinator sends you one step at a time. A judge revie
   A WRONG gets two rounds with the judge: if the judge upholds it with new evidence, answer
   once more (CHANGED, or WRONG with new proof). After round 2 the coordinator decides a
   technical point and the user decides a product point.
-## Plan budget
+
+## Plan rules
 - The plan's **first line** is `Task: <the task file path the coordinator gave you>`, exactly
   as given. A script finds your plan by this line.
-- Aim for 80 lines or less; 150 at most for a big step. Longer → propose a split instead.
+- No length limit. Write the detail the step needs: the plan is the base for the build.
+  Start with a short summary, then full detail on the risky parts (paths, owner and access
+  checks, failure cases, clean-up order, tests).
 - Always: every file changed, created or deleted, with one line on why; the behaviour; the
   proof list; the docs list; open questions.
 - Only where they apply: UI states (empty, error, long text, small screens), keyboard and
@@ -47,7 +55,7 @@ You are the builder. The coordinator sends you one step at a time. A judge revie
 - Prove each new **critical** guard (security, access, data loss, a rule the user named) once:
   write its test first and show it fails before the code exists, or break the code, show the
   test fails, restore it. One proof per guard. Other tests need no proof run.
-- One `step-NN-proof.md` in the crew folder, at most ~60 lines. Helper scripts and raw files
+- One `step-NN-proof.md` in the crew folder, with the detail the proof needs. Helper scripts and raw files
   go in `<crew>/scratch/`.
 - Report what you did not run and why.
 

@@ -99,11 +99,11 @@ PowerShell) in `$VIBE/builder-settings.json` and pass `--settings $VIBE/builder-
 If the user wants the builder on a second login (e.g. `claude1`), start that command instead of `claude`;
 its plans then live in that account's config dir (`find-plan.sh` checks `~/.claude` and `~/.claude-second`).
 
-**Judge (Codex).** Read-only. Effort `high` (user, 2026-11-13: medium missed too much). On Windows
+**Judge (Codex).** Read-only. Effort `medium` with `gpt-6.3-astra` (user decision 2027-01-01). On Windows
 `herdr agent start --kind codex` fails, so type the command, then name the pane:
 
 ```bash
-herdr pane run <J> "codex -m gpt-6.1-sol -s read-only -a never -c model_reasoning_effort=high"
+herdr pane run <J> "codex -m gpt-6.3-astra -s read-only -a never -c model_reasoning_effort=medium"
 # wait until `herdr pane get <J>` shows "agent":"codex", then:
 herdr agent rename <J> vjudge-<slug>
 ```
@@ -116,7 +116,7 @@ Fallback judge (Claude Opus, `dontAsk`, read + `Write(tmp/vibe/**)` only): same 
 
 **Label and check.** `herdr pane rename <B> vbuild-<slug>`, `herdr pane rename <J> vjudge-<slug>`.
 Check footers with `herdr agent read <name> --source detection | tail -n 4`. Builder: `Opus`,
-`plan mode on`, `0% ctx`, no `Advisor Tool` line. Codex judge: `GPT-6.1-Sol high`.
+`plan mode on`, `0% ctx`, no `Advisor Tool` line. Codex judge: `GPT-6.3 Astra medium`.
 Write pane IDs into `state.md`.
 
 ## 3. The loop — one step
@@ -139,7 +139,7 @@ Write pane IDs into `state.md`.
 2. **Builder plans.** `T="$(pwd -W)/$VIBE/step-NN-task.md"`, then
    `bash "$S/send-step.sh" vbuild-<slug> claude "plan mode on" "Read $T and follow it. Plan only. First line of the plan, exactly: Task: $T. Do not call ExitPlanMode. End with FILES: and the plan file path."`
 3. **Wait.** `bash "$S/wait-idle.sh" vbuild-<slug>`. Then, in one call:
-   `bash "$S/find-plan.sh" "$T" $VIBE/step-NN-plan.md`. Over 150 lines → "Split or cut."
+   `bash "$S/find-plan.sh" "$T" $VIBE/step-NN-plan.md`. Plans have no length limit.
    Read only the plan's open questions.
 4. **Judge reviews** (clean session):
    `bash "$S/send-step.sh" vjudge-<slug> <kind> - "Read $VIBE/judge-brief.md and follow it. Review the PLAN for step NN. Task: $VIBE/step-NN-task.md. Plan: $VIBE/step-NN-plan.md. Print the verdict."`
@@ -153,10 +153,11 @@ Write pane IDs into `state.md`.
      your recommendation.
 6. **Revise once.** `bash "$S/send-step.sh" --keep vbuild-<slug> claude "plan mode on" "Read the musts in $VIBE/step-NN-judge.md. Read the cited code first. Answer one line per must: CHANGED (how) or WRONG (with proof). Update the plan for CHANGED only. Stay in plan mode. End with FILES: and the plan file path."`
    Wait, `find-plan.sh` again. Read the WRONG lines yourself. Then one re-check:
-   `bash "$S/send-step.sh" --keep vjudge-<slug> <kind> - "Re-check. Read the answer lines at the end of $VIBE/step-NN-plan.md. Only check each must is fixed, or the WRONG proof is real. No new findings unless a fix broke something. Under 15 lines. Print the verdict."`
+   `bash "$S/send-step.sh" --keep vjudge-<slug> <kind> - "Re-check. Read the answer lines at the end of $VIBE/step-NN-plan.md. Only check each must is fixed, or the WRONG proof is real. No new findings unless a fix broke something. Print the verdict."`
    **At most 1 re-check.** A must still open: you decide (the code or proof wins; log the reason
    in `state.md`). Scope or product points go to the user. If the dispute came from an unclear
-   project rule, make the rule clear (e.g. add the exception to `AGENTS.md`) so it does not come back.
+   project rule, **ask the user first**: show the clearer words you want in `AGENTS.md` and why. Edit the
+   file only after the user says yes (user decision 2027-01-01).
    **Approval:** judge approves and you have no concerns → build (step 7) without asking the user.
    Only if the user asked to see each plan first, stop here and show it in plain words.
 7. **Build.** `herdr agent prompt vbuild-<slug> "The judge approved. Call ExitPlanMode, then build as planned. Fold in the should findings in $VIBE/step-NN-judge.md where they fit. Then run it once and report what you saw. Do not stage, do not commit. Short report."`

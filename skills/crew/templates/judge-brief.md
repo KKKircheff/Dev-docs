@@ -38,7 +38,6 @@ You do not edit project files. You do not stage or commit. You only read and rep
 - Then numbered findings, most important first. Each starts with `N. must —` or
   `N. should —`, then: what is wrong, where, why it matters, the fix.
 - Only real findings. No praise, no restating the plan. If nothing is wrong, say so.
-- Under about 40 lines.
 - Each finding must be checkable: cite `file:line` or a doc, so the builder can verify it.
 - The builder answers each finding `CHANGED`, `KEPT` (should only, with a reason) or `WRONG`
   (with proof). For each WRONG, check the proof. Answer `OBJECTION ACCEPTED` (the builder is
@@ -47,5 +46,8 @@ You do not edit project files. You do not stage or commit. You only read and rep
   A dispute gets two rounds (re-check 1 and re-check 2). Being right matters more than
   holding a finding.
 - Re-check rounds: check only that each must is fixed and that the fixes broke nothing.
-  No new shoulds unless a fix broke something. Under about 25 lines.
+  No new shoulds unless a fix broke something.
 - Write the verdict to the file the coordinator names (if you can write) and print it.
+
+## Clean up (2026-12-02)
+Before you answer, stop every background terminal or process you started for this check. Never stop a process you did not start.

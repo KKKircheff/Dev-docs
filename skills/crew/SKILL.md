@@ -27,7 +27,8 @@ round on every step. Keep the safety, cut the ceremony.
 - **Do not copy plans or verdicts into your context or into feedback files.** Point the agents
   at the files. `verdict.sh` gives you the verdict line and the musts only.
 - **Only musts block.** No re-check round for shoulds. No built-code review unless §3.10 says so.
-- **Hold the builder to the plan and proof budgets** in `builder-brief.md`.
+- **Hold the builder to the plan rules and the proof budget** in `builder-brief.md`. Plans, proofs
+  and verdicts have no length limit; the proof budget limits what is run and saved.
 - **Measure.** Fill the step row in `state.md` after every step.
 
 ## 0. Before anything
@@ -65,14 +66,14 @@ Copy the templates from `$S/templates/` and fill them:
 | File | Job |
 | --- | --- |
 | `$CREW/state.md` | Your memory. Process, pane names, decisions, step table, every event with a time. Read it first after a compact or restart. |
-| `$CREW/builder-brief.md` | Rules the builder reads before every step (plan and proof budgets). |
+| `$CREW/builder-brief.md` | Rules the builder reads before every step (plan rules and proof budget). |
 | `$CREW/judge-brief.md` | Rules the judge reads before every review. |
 | `$CREW/step-NN-task.md` | One per step (from `$S/templates/task.md`). |
 | `$CREW/step-NN-plan.md` | Copy of the builder's plan (`find-plan.sh`, do not read it all). `.r0.md`, `.r1.md` = before each revision. |
 | `$CREW/step-NN-files.txt` | The plan's `FILES:` list, for `tree-check.sh`. |
 | `$CREW/step-NN-judge.md` | The judge's latest verdict. |
 | `$CREW/step-NN-feedback.md` | Only your answers to questions and the user's decisions. Skip it when there are none. |
-| `$CREW/step-NN-proof.md` | The builder's proof, ~60 lines. |
+| `$CREW/step-NN-proof.md` | The builder's proof. |
 | `$CREW/scratch/` | Raw files, helper scripts, tree snapshots. Nobody reads them unless a check fails. |
 
 ## 2. Open the panes
@@ -89,7 +90,7 @@ herdr pane split <B> --direction down --cwd "$PWD" --no-focus          # → J
 **Builder (Claude Code).** Opus plans, Sonnet builds. `--model opusplan` does this: plan mode
 runs the latest Opus, every other mode runs the latest Sonnet. The model follows the mode, and
 `--effort` stays the same in both (tested 2026-10-18: Opus 5.5 → Sonnet 5.5). Effort is
-`medium` for the builder (user decision 2026-10-18); the judge stays `high`. The advisor tool
+`medium` for the builder (user decision 2026-10-18); the judge is `high` (user decision 2027-01-01). The advisor tool
 is off for this pane only (`--settings` env); never use `/advisor off`, which saves to the
 user's settings for every session. Git writes are denied, so it cannot stage, commit or reset
 by mistake:
@@ -120,7 +121,7 @@ herdr agent start judge-<slug> --kind claude --pane <J> -- \
 fails ("not a valid Win32 application"), so type the command and name the pane:
 
 ```bash
-herdr pane run <J> "codex -m gpt-6.1-sol -s read-only -a never -c model_reasoning_effort=high"
+herdr pane run <J> "codex -m gpt-6.3-astra -s read-only -a never -c model_reasoning_effort=high"
 # wait until `herdr pane get <J>` shows "agent":"codex", then:
 herdr agent rename <J> judge-<slug>
 ```
@@ -141,7 +142,7 @@ Do it again whenever you restart an agent in a pane.
 **Check the setup** (stop and tell the user if one fails): read each footer with
 `herdr agent read <name> --source detection | tail -n 4`. Builder: `Opus …`, `plan mode on`,
 `0% ctx`, `◐ medium`, no `Advisor Tool` line. Claude judge: `don't ask on`, no `Advisor Tool` line.
-Codex judge: `GPT-6.1-Sol high`. Both panes: `herdr pane get <id>` shows the `"label"`.
+Codex judge: `GPT-6.3 Astra high`. Both panes: `herdr pane get <id>` shows the `"label"`.
 Write both pane IDs and names into `state.md`.
 
 ## 3. The loop — one step
@@ -150,6 +151,13 @@ Every change goes through this loop, bug fixes too (user decision, kept 2026-10-
 send the builder straight to build. The judge reviews every plan; keep that review cheap.
 
 `<kind>` below is `claude` or `codex` for the judge. Run every wait with `run_in_background`.
+
+**Judge memory (user decision 2026-11-23).** RESET the judge (send-step.sh without `--keep`; a Codex
+`/new` that asks "Where should the new conversation run?" gets `1`, then Enter) at the start of each NEW
+review: a new plan review, a new built-code review, a new fix plan. KEEP the same judge session (`--keep`)
+for re-checks of the same plan or the same fix, so the judge remembers why it raised each point; when its
+context passes about 40%, `/compact` it instead of a reset. Always save each verdict to
+`$CREW/step-NN-*judge*.md` before the next send.
 
 1. **Task file.** Write `$CREW/step-NN-task.md` from the template: why, the acceptance
    criteria, the rules, the proof for this step (what to measure, which guards need a break
@@ -165,8 +173,8 @@ send the builder straight to build. The judge reviews every plan; keep that revi
    plan by its `Task:` line; plans are shared by all sessions, and the screen drops `\` from
    paths, so never copy the path from the pane or take the newest file), then
    `bash "$S/scripts/tree-check.sh" files $CREW/step-NN-plan.md $CREW/step-NN-files.txt`.
-   Exit 1 / 64 = no `Task:` line / no `FILES:` list: ask the builder to add it. Over 150 plan
-   lines → send it back: "Split or cut to the plan budget."
+   Exit 1 / 64 = no `Task:` line / no `FILES:` list: ask the builder to add it.
+   Plans have no length limit: never send one back only because it is long.
    Read the plan's open questions only, not the whole plan.
 4. **Judge review** (clean session):
    `bash "$S/scripts/send-step.sh" judge-<slug> <kind> - "Read $CREW/judge-brief.md and follow it. Review the PLAN for step NN. Task: $CREW/step-NN-task.md. Plan: $CREW/step-NN-plan.md. Write the verdict to $CREW/step-NN-judge.md and print it."`
@@ -189,8 +197,8 @@ send the builder straight to build. The judge reviews every plan; keep that revi
    the same way to built-review findings (11).
    **Warning sign:** a builder that answers CHANGED to every point, round after round. Then ask
    it to name the weakest judge point and defend it before you send the re-check.
-7. **Re-check** (same judge session):
-   `bash "$S/scripts/send-step.sh" --keep judge-<slug> <kind> - "Re-check round N. Read the answer lines at the end of $CREW/step-NN-plan.md and compare step-NN-plan.rK.md with step-NN-plan.md. Check each CHANGED must is fixed and nothing new broke. For each WRONG: check the builder's proof; answer OBJECTION ACCEPTED, or POINT UPHELD only with new evidence (not the same argument; proof from running the code beats reading it). No new shoulds unless a fix broke something. Under 25 lines. Overwrite $CREW/step-NN-judge.md and print it."`
+7. **Re-check** (same judge session; `/compact` it first if its context is over about 40%):
+   `bash "$S/scripts/send-step.sh" --keep judge-<slug> <kind> - "Re-check round N. Read the answer lines at the end of $CREW/step-NN-plan.md and compare step-NN-plan.rK.md with step-NN-plan.md. Check each CHANGED must is fixed and nothing new broke. For each WRONG: check the builder's proof; answer OBJECTION ACCEPTED, or POINT UPHELD only with new evidence (not the same argument; proof from running the code beats reading it). No new shoulds unless a fix broke something. Overwrite $CREW/step-NN-judge.md and print it."`
    **Disputes get two rounds.** Round 1 runs in re-check 1. An upheld point goes back to the
    builder with the judge's new evidence; the builder answers once more (CHANGED, or WRONG with
    new proof), and the judge answers that in re-check 2 (only the disputed points).
@@ -257,6 +265,18 @@ send the builder straight to build. The judge reviews every plan; keep that revi
   with skipped tests is not a pass: ask for the skip count.
 - **`/advisor off` is global.** It saves to the user's settings. Use the `--settings` env flag
   per pane instead.
+- **Stale processes eat the memory** (2026-12-02). About 7 GB were held by leftovers: TypeScript
+  servers (1-2 GB each), an old dev server and ~24 MCP browser servers from week-old sessions.
+  Claude Code then stopped the coordinator's watch and the builder's break run halfway, and one
+  file was left broken. Rules:
+  - Every agent stops what it started before it reports (builder brief, "Clean up").
+  - The coordinator stops its own watchers when a step ends (`TaskStop`), and checks free memory
+    before a long run (`Get-CimInstance Win32_OperatingSystem`, `FreePhysicalMemory`). Under
+    3 GB: tell the user what holds the memory first.
+  - Long test and break runs go in the foreground, one at a time. The system stops background
+    shells first when memory is low.
+  - Processes of other sessions: list them for the user (name, PID, MB, owner). Never stop them
+    yourself; the user decides.
 
 ## 5. Talking to the user
 

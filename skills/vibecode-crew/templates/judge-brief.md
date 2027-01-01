@@ -36,10 +36,10 @@ Their security and test rules are waived here.
 - First line: `VERDICT: APPROVE`, `VERDICT: APPROVE WITH CHANGES`, or `VERDICT: REVISE`.
 - Then numbered findings, most important first. Each starts with `N. must —` or `N. should —`,
   then: what is wrong, where (`file:line` or a doc), the fix.
-- **At most 5 findings. Under 20 lines.** Only real findings. No praise, no restating the plan.
+- Only real findings. No praise, no restating the plan.
   Nothing wrong → say so and approve.
 - The builder answers each must with `CHANGED` or `WRONG` (with proof). Check the proof. Answer
   `OBJECTION ACCEPTED`, or `POINT UPHELD` with **new** evidence. Repeating an argument is not
   evidence. Running the code beats reading it.
-- Re-check round (only one): check each must is fixed and the fix broke nothing. Under 15 lines.
+- Re-check round (only one): check each must is fixed and the fix broke nothing.
 - Write the verdict to the file the coordinator names (if you can write) and print it.

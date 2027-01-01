@@ -6,7 +6,7 @@ Read this first after a compact or restart.
 - Brief / spec: `<path>`
 - Branch: `<branch>` (from `<base>`)
 - Builder: `builder-<slug>`, pane `<id>`, Claude Code, `--model opusplan --effort medium`, advisor off, git writes denied
-- Judge: `judge-<slug>`, pane `<id>`, <Claude Opus high dontAsk, advisor off | Codex GPT-6.1-Sol high read-only>
+- Judge: `judge-<slug>`, pane `<id>`, <Claude Opus high dontAsk, advisor off | Codex GPT-6.3 Astra high read-only>
 - Crew folder: `tmp/crew/<slug>/`
 
 ## Process (unchanged unless the user says so)

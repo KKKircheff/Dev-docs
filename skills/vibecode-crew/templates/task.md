@@ -15,6 +15,6 @@ Read `<vibe>/builder-brief.md` first. It is vibe mode: a prototype for own use, 
 - Keep it simple. Hard-coded values and local files are fine.
 
 ## Now
-Plan in plan mode, 80–150 lines. First line `Task: <this file's path>`. Do not call
+Plan in plan mode, with the detail the step needs (no length limit). First line `Task: <this file's path>`. Do not call
 ExitPlanMode yet. End with `FILES:`, the file list, and the plan file path.
 After building: run it once, do not stage, do not commit. Short report.

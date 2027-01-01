@@ -30,10 +30,12 @@ Speed beats polish. Make it work. Keep it simple.
   Answer one line per must: `CHANGED` (how) or `WRONG` (with proof: `file:line`, a doc quote,
   or a command you ran). Never answer WRONG without proof. Update the plan for CHANGED only.
 
-## Plan budget
+## Plan rules
 - First line of the plan: `Task: <the task file path the coordinator gave you>`, exactly as given.
   A script finds your plan by this line.
-- Aim for 80 lines, 150 at most. A detailed plan now saves fix rounds later. Longer than 150 → propose a split.
+- No length limit. Write the detail the step needs: the plan is the base for the build, and detail now
+  saves fix rounds later. Start with a short summary, then full detail on the risky parts (paths,
+  failure cases, clean-up order).
 - Cover: every file you will change, create or delete (one line on why); the behaviour; how the
   app starts; the one real run you will do as proof; open questions.
 - Skip: security notes, test plans, break tests, UI-state matrices, docs lists.

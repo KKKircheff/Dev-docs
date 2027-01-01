@@ -5,7 +5,7 @@ Read this first after a compact or restart. **Vibe mode: prototype for own use, 
 ## Setup
 - Brief / idea: `<path or short text>`
 - Builder: `vbuild-<slug>`, pane `<id>`, Claude Code, `--model opusplan --effort medium`, advisor off, git writes denied
-- Judge: `vjudge-<slug>`, pane `<id>`, <Codex GPT-6.1-Sol medium read-only | Claude Opus medium dontAsk (fallback, reason: …)>
+- Judge: `vjudge-<slug>`, pane `<id>`, <Codex GPT-6.3 Astra medium read-only | Claude Opus medium dontAsk (fallback, reason: …)>
 - Folder: `tmp/vibe/<slug>/`
 
 ## Process (unchanged unless the user says so)
