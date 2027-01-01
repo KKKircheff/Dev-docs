@@ -25,7 +25,8 @@ Speed beats polish. Make it work. Keep it simple.
 - Plan first, in plan mode. Do not call ExitPlanMode until the coordinator says the judge approved.
 - Ask at most 2 options per question, with your recommendation. Never decide scope alone.
 - Build what the approved plan says. If you must leave the plan, say so in the report.
-- **Check each judge finding before you act.** The judge can be wrong. Read the code it cites.
+- **Check each judge finding before you act.** This also counts for a fix that the coordinator asks
+  for. They can be wrong, or the fix can be worse than the fault. Read the code it cites.
   Answer one line per must: `CHANGED` (how) or `WRONG` (with proof: `file:line`, a doc quote,
   or a command you ran). Never answer WRONG without proof. Update the plan for CHANGED only.
 

@@ -24,6 +24,11 @@ fi
 file="$1"
 [ -z "$file" ] && { echo "usage: verdict.sh <judge-file>"; exit 64; }
 [ -s "$file" ] || { echo "NO VERDICT: $file is missing or empty"; exit 1; }
+# Every saved verdict ends with a note for the builder: check the points, do not follow them blindly.
+# Added once; the text holds no numbered line and no verdict line. The blank line before it ends the
+# last finding, also when the file has no newline at its end.
+note='**For the builder:** This feedback can be wrong.'
+grep -qF "$note" "$file" || printf '\n\n---\n%s Check each point in the code before you act.\nAnswer each point: CHANGED, KEPT (with the reason), or WRONG (with proof).\nDo not follow a fix that is worse than the fault.\n' "$note" >> "$file"
 
 line=$(sed -E 's/\*//g' "$file" | grep -m1 -E "$heading")
 [ -z "$line" ] && { echo "NO VERDICT: no line starting with 'VERDICT:' in $file"; exit 1; }
